@@ -1,0 +1,61 @@
+# Build artifacts
+bin/
+obj/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+*.nuget.props
+*.nuget.targets
+
+# Logs and diagnostics
+*.log
+*.pdb
+
+# User-specific files
+*.user
+*.suo
+*.rsuser
+*.sln.docstates
+*.DotSettings.user
+
+# IDE settings
+.vs/
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# Test results & coverage
+TestResult*/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+coverage.*
+.nyc_output/
+lcov.info
+nunit-*.xml
+
+# Playwright (dotnet)
+.playwright/
+playwright/.cache/
+pw-browsers/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Rider / dotCover
+.dotCover/

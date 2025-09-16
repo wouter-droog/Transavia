@@ -1,0 +1,27 @@
+using Microsoft.Playwright;
+using NUnit.Framework;
+
+namespace Transavia.JobAlert.Tests.Framework.Pages;
+
+public sealed class CabinAttendantPage
+{
+    private readonly IPage _page;
+    private const string Path = "/cabin-attendant";
+
+    public CabinAttendantPage(IPage page) => _page = page;
+
+    public Task GotoAsync() => _page.GotoAsync(Path);
+
+    private ILocator JobAlertCta => _page.Locator("//div[starts-with(@data-scroll-point, 'section-job-alert')]//button");
+
+    public void CheckIfUrlEndsWithCabinAttendant()
+    {
+        StringAssert.EndsWith("/cabin-attendant", _page.Url.TrimEnd('#', '/'),
+            "Expected to land on the Cabin Attendant page.");
+    }
+
+    public async Task OpenJobAlertFormAsync()
+    {
+        await JobAlertCta.ClickAsync();
+    }
+}

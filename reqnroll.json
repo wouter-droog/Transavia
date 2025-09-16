@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.reqnroll.net/reqnroll-config-latest.json",
+  "generator": {
+    "allowDebugGeneratedFiles": false,
+    "addNonParallelizableMarkerForTags": [
+      "nonparallel",
+      "wip"
+    ]
+  },
+  "trace": {
+    "traceSuccessfulSteps": false,
+    "minTracedDuration": "0:0:0.1"
+  },
+  "stepAssemblies": []
+}
