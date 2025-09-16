@@ -59,3 +59,11 @@ Desktop.ini
 
 # Rider / dotCover
 .dotCover/
+
+# Editor/backup artifacts
+*~
+*.bak
+*.swp
+*.swo
+*.orig
+*.rej
