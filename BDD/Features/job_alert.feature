@@ -6,8 +6,7 @@ Feature: Job Alert Feature
     Background:
       Given cookies are accepted
 
-      @optional
-      Scenario: Fill the Job Alert form
+      Scenario: Visitor can configure a job alert from the Cabin Attendant job page
         Given I am on the cabin-attendant page
         When I open the Job Alert form
         And I fill out the Job Alert preferences:
@@ -17,4 +16,4 @@ Feature: Job Alert Feature
           | department       | IT                    |
           | language         | English               |
           | consent          | true                  |
-        Then I can see the submit button for the Job Alert form
+        Then I can submit the Job Alert preferences

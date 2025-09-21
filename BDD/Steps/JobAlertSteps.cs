@@ -46,8 +46,8 @@ public sealed class JobAlertSteps
         }
     }
 
-    [Then(@"I can see the submit button for the Job Alert form")]
-    public async Task ThenISeeSubmitButton()
+    [Then(@"I can submit the Job Alert preferences")]
+    public async Task ThenICanSubmitTheJobAlertPreferences()
     {
         Assert.That(await _cabinAttendantPage.JobAlertForm.IsSubmitButtonVisibleAsync(), Is.True,
             "Expected the 'Aanmelden/Subscribe' button to be visible.");

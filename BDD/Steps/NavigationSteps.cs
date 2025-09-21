@@ -30,17 +30,13 @@ public sealed class MenuNavigationSteps
     {
         await _cabinAttendantPage.GotoAsync();
     }
-
-    [When(@"I click on menu item Fields")]
-    public async Task WhenIClickMenuItemFields()
+    
+    [When("I navigate via the main menu to the Cabin page")]
+    public async Task WhenINavigateViaTheMainMenuToTheCabinPage()
     {
         await _menuNavigation.OpenFieldsMenuAsync();
-    }
-    
-    [When(@"I click on menu item Cabin")]
-    public async Task WhenIClickMenuItemCabin()
-    {
         await _menuNavigation.ClickCabinAsync();
+        
     }
 
     [Then(@"I have reached the cabin-attendant page")]
