@@ -1,12 +1,12 @@
 using Microsoft.Playwright;
 using System.Text.RegularExpressions;
-using NUnit.Framework;
+using Transavia.Web.Tests.Framework.Drivers;
 
-namespace Transavia.Web.Tests.Framework.Components;
+namespace Transavia.Web.Tests.Framework.Pages.Components;
 
 public sealed class JobAlertForm
 {
-    public JobAlertForm(IPage page) => _page = page;
+    public JobAlertForm(BrowserSession session) => _page = session.Page;
 
     private readonly IPage _page;
     private const string XpathPreferredLocationButton = "//button[starts-with(@id,'input-location')]";
@@ -58,11 +58,8 @@ public sealed class JobAlertForm
         await radioOption.ClickAsync();
     }
 
-    public async Task AssertSubmitButtonVisibleAsync()
-    {
-        Assert.That(await SubmitButton.IsVisibleAsync(), Is.True,
-            "Expected the 'Aanmelden/Subscribe' button to be visible.");
-    }
+    public async Task<bool> IsSubmitButtonVisibleAsync()
+        => await SubmitButton.IsVisibleAsync();
     
     private async Task SelectAllOptionsContainingAsync(ILocator selectLike, string optionText)
     {

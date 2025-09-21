@@ -8,5 +8,3 @@ public sealed class JobAlertPreferences
     public string? Language { get; set; }
     public required bool Consent { get; set; }
 }
-
-

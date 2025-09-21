@@ -1,28 +1,26 @@
 using Reqnroll;
 using Microsoft.Playwright;
-using Transavia.Web.Tests.BDD.World;
 using Transavia.Web.Tests.Framework.Configuration;
+using Transavia.Web.Tests.Framework.Drivers;
 
 namespace Transavia.Web.Tests.BDD.Steps;
 
 [Binding]
 public sealed class CommonSteps
 {
-    private readonly TestWorld _world;
+    private readonly BrowserSession _session;
     private readonly AppConfig _cfg;
 
-    public CommonSteps(TestWorld world)
+    public CommonSteps(BrowserSession session, AppConfig cfg)
     {
-        _world = world;
-        _cfg = ConfigProvider.Load();
+        _session = session;
+        _cfg = cfg;
     }
 
     [Given("cookies are accepted")]
     public async Task GivenCookiesAreAccepted()
     {
-        // Adjust cookie name/value/path/domain as needed for your site
-        await _world.Context!.AddCookiesAsync(new[]
-        {
+        await _session.Context.AddCookiesAsync([
             new Cookie
             {
                 Name = "_cs_consent",
@@ -33,7 +31,7 @@ public sealed class CommonSteps
                 Secure = true,
                 SameSite = SameSiteAttribute.Lax
             }
-        });
+        ]);
     }
 }
 

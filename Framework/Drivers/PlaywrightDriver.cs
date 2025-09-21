@@ -9,7 +9,10 @@ public sealed class PlaywrightDriver : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
 
-    public PlaywrightDriver(AppConfig cfg) => _cfg = cfg;
+    public PlaywrightDriver(AppConfig cfg)
+    {
+        _cfg = cfg;
+    }
 
     public async Task<IBrowserContext> NewContextAsync()
     {

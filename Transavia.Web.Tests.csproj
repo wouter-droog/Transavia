@@ -23,6 +23,17 @@
     <PackageReference Include="Reqnroll.NUnit" Version="3.0.2" />
     <PackageReference Include="Reqnroll.Tools.MsBuild.Generation" Version="3.0.2" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Playwright" Version="1.55.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.9" />
+    <PackageReference Include="Reqnroll.Microsoft.Extensions.DependencyInjection" Version="3.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="BDD\World\PageProvider.cs" />
+    <Compile Remove="Framework\Components\JobAlertForm.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="BDD\World\" />
   </ItemGroup>
 
   <Target Name="PlaywrightInstall" AfterTargets="Build">

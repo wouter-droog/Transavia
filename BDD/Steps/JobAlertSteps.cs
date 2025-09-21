@@ -1,27 +1,25 @@
 using Reqnroll;
 using NUnit.Framework;
 using Transavia.Web.Tests.BDD.Models;
+using Transavia.Web.Tests.Framework.Pages;
 
 namespace Transavia.Web.Tests.BDD.Steps;
 
 [Binding]
 public sealed class JobAlertSteps
 {
-    private readonly World.TestWorld _world;
-    private readonly World.PageProvider _pp;
+    private readonly CabinAttendantPage _cabinAttendantPage;
 
-    public JobAlertSteps(World.TestWorld world, ScenarioContext scenario)
+    public JobAlertSteps(CabinAttendantPage cabinAttendantPage)
     {
-        _world = world;
-        _pp = scenario.Get<World.PageProvider>();
+        _cabinAttendantPage = cabinAttendantPage;
     }
 
     [When(@"I open the Job Alert form")]
     public async Task WhenIOpenTheJobAlertForm()
     {
-        await _pp.Cabin.OpenJobAlertFormAsync();
-
-        await _pp.JobAlertForm.WaitForVisibleAsync();
+        await _cabinAttendantPage.OpenJobAlertFormAsync();
+        await _cabinAttendantPage.JobAlertForm.WaitForVisibleAsync();
     }
     
     [When(@"I fill out the Job Alert preferences:")]
@@ -29,25 +27,29 @@ public sealed class JobAlertSteps
     {
         var prefs = table.CreateInstance<JobAlertPreferences>();
 
-        await _pp.JobAlertForm.FillEmailAsync(prefs.Email);
+        await _cabinAttendantPage.JobAlertForm.FillEmailAsync(prefs.Email);
         if (prefs.LocationContains != null)
         {
-            await _pp.JobAlertForm.SelectPreferredLocationContainingAsync(prefs.LocationContains);
+            await _cabinAttendantPage.JobAlertForm.SelectPreferredLocationContainingAsync(prefs.LocationContains);
         }
         if (prefs.Department != null)
         {
-            await _pp.JobAlertForm.SelectDepartmentAsync(prefs.Department);
+            await _cabinAttendantPage.JobAlertForm.SelectDepartmentAsync(prefs.Department);
         }
         if (prefs.Language != null)
         {
-            await _pp.JobAlertForm.SelectPreferredLanguageAsync(prefs.Language);
+            await _cabinAttendantPage.JobAlertForm.SelectPreferredLanguageAsync(prefs.Language);
         }
-        await _pp.JobAlertForm.CheckConsentAsync();
+        if (prefs.Consent)
+        {
+            await _cabinAttendantPage.JobAlertForm.CheckConsentAsync();
+        }
     }
 
     [Then(@"I can see the submit button for the Job Alert form")]
     public async Task ThenISeeSubmitButton()
     {
-        await _pp.JobAlertForm.AssertSubmitButtonVisibleAsync();
+        Assert.That(await _cabinAttendantPage.JobAlertForm.IsSubmitButtonVisibleAsync(), Is.True,
+            "Expected the 'Aanmelden/Subscribe' button to be visible.");
     }
 }
