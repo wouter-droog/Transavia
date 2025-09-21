@@ -1,7 +1,7 @@
 using Microsoft.Playwright;
 using Transavia.Web.Tests.Framework.Configuration;
 
-namespace Transavia.Web.Tests.Framework.Drivers;
+namespace Transavia.Web.Tests.Framework.Browser;
 
 public sealed class PlaywrightDriver : IAsyncDisposable
 {

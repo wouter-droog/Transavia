@@ -1,6 +1,6 @@
 using Microsoft.Playwright;
 
-namespace Transavia.Web.Tests.Framework.Drivers;
+namespace Transavia.Web.Tests.Framework.Browser;
 
 public sealed class BrowserSession : IAsyncDisposable, IDisposable
 {

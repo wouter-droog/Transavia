@@ -32,10 +32,6 @@
     <Compile Remove="Framework\Components\JobAlertForm.cs" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="BDD\World\" />
-  </ItemGroup>
-
   <Target Name="PlaywrightInstall" AfterTargets="Build">
     <Exec Command="pwsh $(OutDir)playwright.ps1 install --with-deps" Condition="'$(OS)' != 'Windows_NT'" />
     <Exec Command="$(OutDir)playwright.ps1 install" Condition="'$(OS)' == 'Windows_NT'" />

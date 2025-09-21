@@ -1,7 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Reqnroll.Microsoft.Extensions.DependencyInjection;
 using Transavia.Web.Tests.Framework.Configuration;
-using Transavia.Web.Tests.Framework.Drivers;
+using Transavia.Web.Tests.Framework.Browser;
 using Transavia.Web.Tests.Framework.Pages;
 using Transavia.Web.Tests.Framework.Pages.Components;
 using Transavia.Web.Tests.Framework.Pages.Global;

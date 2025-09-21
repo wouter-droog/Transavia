@@ -1,7 +1,7 @@
 using Microsoft.Playwright;
 using System.Text.RegularExpressions;
 using Transavia.Web.Tests.Framework.Pages.Components;
-using Transavia.Web.Tests.Framework.Drivers;
+using Transavia.Web.Tests.Framework.Browser;
 
 namespace Transavia.Web.Tests.Framework.Pages;
 

@@ -1,7 +1,7 @@
 using Reqnroll;
 using Microsoft.Playwright;
 using Transavia.Web.Tests.Framework.Configuration;
-using Transavia.Web.Tests.Framework.Drivers;
+using Transavia.Web.Tests.Framework.Browser;
 
 namespace Transavia.Web.Tests.BDD.Steps;
 
